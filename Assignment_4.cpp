@@ -88,6 +88,52 @@ void printEmployee(const Employee &e) {
     cout << "-----------------------------" << endl;
 }
 
+// Task 02: Box class
+class Box {
+private:
+    int length;
+    int width;
+    int height;
+
+public:
+    Box();
+    Box(int l, int w, int h);
+    ~Box();
+
+    void setLength(int l);
+    void setWidth(int w);
+    void setHeight(int h);
+    int getLength() const;
+    int getWidth() const;
+    int getHeight() const;
+    int getVolume() const;
+};
+
+Box::Box() : length(0), width(0), height(0) {}
+Box::Box(int l, int w, int h) : length(l), width(w), height(h) {}
+Box::~Box() {}
+
+void Box::setLength(int l) { length = l; }
+void Box::setWidth(int w) { width = w; }
+void Box::setHeight(int h) { height = h; }
+int Box::getLength() const { return length; }
+int Box::getWidth() const { return width; }
+int Box::getHeight() const { return height; }
+int Box::getVolume() const { return length * width * height; }
+
+// bubble sort, ascending by volume
+void sortArray(Box* boxArray, const int size) {
+    for (int i = 0; i < size - 1; i++) {
+        for (int j = 0; j < size - 1 - i; j++) {
+            if (boxArray[j].getVolume() > boxArray[j + 1].getVolume()) {
+                Box temp = boxArray[j];
+                boxArray[j] = boxArray[j + 1];
+                boxArray[j + 1] = temp;
+            }
+        }
+    }
+}
+
 // ============================================================
 // main: demonstrates Task 01
 // ============================================================
@@ -126,6 +172,31 @@ int main() {
         printEmployee(arr[i]);
     delete[] arr;   // avoid memory leak
     arr = nullptr;
+
+    // Task 02
+    int size;
+    cout << "How many boxes? ";
+    cin >> size;
+
+    Box* boxes = new Box[size];
+
+    for (int i = 0; i < size; i++) {
+        int l, w, h;
+        cout << "Box " << i + 1 << " (length width height): ";
+        cin >> l >> w >> h;
+        boxes[i].setLength(l);
+        boxes[i].setWidth(w);
+        boxes[i].setHeight(h);
+    }
+
+    sortArray(boxes, size);
+
+    cout << "Sorted by volume:" << endl;
+    for (int i = 0; i < size; i++)
+        cout << boxes[i].getLength() << " x " << boxes[i].getWidth() << " x "
+             << boxes[i].getHeight() << " = " << boxes[i].getVolume() << endl;
+
+    delete[] boxes;
 
     return 0;
 }
